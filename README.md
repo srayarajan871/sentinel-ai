@@ -51,30 +51,3 @@ Install [Ollama](https://ollama.com), pull the 3B model, and Sentinel AI will au
 ollama pull qwen2.5:3b
 ```
 
----
-
-## Verification & Benchmarks
-
-All metrics below are measured locally from scripts in `scripts/` and saved under `benchmarks/`:
-
-- **Automated Test Suite (`.\.venv\Scripts\python.exe -m pytest`):** `41 passed` (unit, API integration, and blind simulator tests; zero external LLM dependencies required)
-- **Frontend Build (`npm.cmd run build`):** `tsc --noEmit && vite build` passed with `0` errors (`226.77 kB` JS / `67.24 kB` gzip)
-- **SQLite FTS5 Retrieval (`benchmarks/phase3_retrieval_eval.json`):** `MRR 0.85`, `Recall@3 0.95`, `Recall@5 1.00`, `0.64 ms` avg query latency across 20 runbooks (`16` TXT + `4` PDF)
-- **Live Ollama `qwen2.5:3b` Blind Eval (`benchmarks/phase5_ollama_live_eval.json`):** `5/5` blind outages synthesized (`ollama_llm`), `0` ungrounded citations stripped, `8.03 tok/s`, `36.1s` avg latency on CPU (`num_ctx=2048`, `keep_alive=0`), `81.96 MB` Python RSS *(excludes separate Ollama server process)*
-- **30-Scenario Deterministic Eval (`benchmarks/phase4_investigation_eval.json`):** `30/30` completed, `3.82 ms` avg latency, `84.16 MB` peak RSS *(see methodology & caveats in [docs/evaluation.md](docs/evaluation.md))*
-
----
-
-## Documentation
-
-- [Architecture & Design Decisions](docs/architecture.md)
-- [REST API Reference](docs/api.md)
-- [Evaluation Methodology & Results](docs/evaluation.md)
-
----
-
-## Current Limitations
-
-- This project simulates a fintech incident environment using deterministic synthetic data (`seed=42`) and makes no claims of production banking integration.
-- Live ONNX Runtime (`all-MiniLM-L6-v2`) semantic/hybrid retrieval requires installing Microsoft Visual C++ 2015–2022 Redistributable (x64) on Windows; when unavailable, retrieval runs cleanly on the SQLite FTS5 baseline.
-- Full 30-scenario evaluation was benchmarked on `deterministic_fallback`, while live `qwen2.5:3b` inference was benchmarked across all 5 blind outage profiles.
