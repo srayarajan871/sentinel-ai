@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 999 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+14 TL
+(Runbook: Ledger Database Timeouts & Pool Exhaustion) Tj
+T* () Tj
+T* (Scope: ledger-db-gateway write and read timeouts \(ERR_DB_TIMEOUT\).) Tj
+T* () Tj
+T* (Symptoms:) Tj
+T* (Transactions enter TIMEOUT status \(CRITICAL severity\) after exceeding 5000ms statement) Tj
+T* (timeout.) Tj
+T* () Tj
+T* (Common Root Causes:) Tj
+T* (1. Connection pool exhaustion caused by long-running reconciliation locks on the) Tj
+T* (ledger table.) Tj
+T* (2. Missing composite index on settlement timestamps triggering full table scans.) Tj
+T* (3. Primary database failover event stalling active write transactions.) Tj
+T* () Tj
+T* (Investigation Steps:) Tj
+T* (Check ledger-db-gateway logs for lock-wait duration and pool saturation warnings.) Tj
+T* (Correlate spike windows with scheduled reconciliation jobs.) Tj
+T* () Tj
+T* (Remediation:) Tj
+T* (Add covering indexes, shorten lock scopes, stagger reconciliation batches off peak) Tj
+T* (hours, and tune retry backoff with jitter.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1361
+%%EOF

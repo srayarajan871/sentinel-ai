@@ -1,0 +1,1285 @@
+{
+  "schema_version": "1.0",
+  "seed": 42,
+  "generated_phase": "phase_1",
+  "counts": {
+    "corporate_entities": 15,
+    "accounts": 45,
+    "transaction_rows": 2000,
+    "unique_transaction_ids": 1985,
+    "injected_duplicate_rows": 15,
+    "scenarios": 30,
+    "reserved_log_refs": 173,
+    "reserved_doc_ids": 20
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "title": "Invalid Corporate Id (CORP102)",
+      "incident_category": "invalid_corporate_id",
+      "primary_corporate_id": "CORP102",
+      "primary_service": "entity-validation-service",
+      "error_code": "ERR_CORP_NOT_FOUND",
+      "transaction_ids": [
+        "TX-000001",
+        "TX-000002",
+        "TX-000003",
+        "TX-000004",
+        "TX-000005",
+        "TX-000006",
+        "TX-000007",
+        "TX-000008",
+        "TX-000009",
+        "TX-000010"
+      ],
+      "correlation_ids": [
+        "CORR-001-001",
+        "CORR-001-002",
+        "CORR-001-003",
+        "CORR-001-004",
+        "CORR-001-005",
+        "CORR-001-006",
+        "CORR-001-007",
+        "CORR-001-008",
+        "CORR-001-009",
+        "CORR-001-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00001",
+        "LOG-00002",
+        "LOG-00003",
+        "LOG-00004",
+        "LOG-00005"
+      ],
+      "reserved_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ]
+    },
+    {
+      "scenario_id": "SCN-002",
+      "title": "Legal Entity Mismatch (CORP102)",
+      "incident_category": "legal_entity_mismatch",
+      "primary_corporate_id": "CORP102",
+      "primary_service": "entity-routing-service",
+      "error_code": "ERR_LEGAL_ENTITY_MISMATCH",
+      "transaction_ids": [
+        "TX-000011",
+        "TX-000012",
+        "TX-000013",
+        "TX-000014",
+        "TX-000015",
+        "TX-000016",
+        "TX-000017",
+        "TX-000018",
+        "TX-000019",
+        "TX-000020"
+      ],
+      "correlation_ids": [
+        "CORR-002-001",
+        "CORR-002-002",
+        "CORR-002-003",
+        "CORR-002-004",
+        "CORR-002-005",
+        "CORR-002-006",
+        "CORR-002-007",
+        "CORR-002-008",
+        "CORR-002-009",
+        "CORR-002-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00006",
+        "LOG-00007",
+        "LOG-00008",
+        "LOG-00009",
+        "LOG-00010"
+      ],
+      "reserved_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ]
+    },
+    {
+      "scenario_id": "SCN-003",
+      "title": "Duplicate Transactions (CORP108)",
+      "incident_category": "duplicate_transactions",
+      "primary_corporate_id": "CORP108",
+      "primary_service": "idempotency-service",
+      "error_code": "ERR_DUPLICATE_TX_ID",
+      "transaction_ids": [
+        "TX-000021",
+        "TX-000023",
+        "TX-000025",
+        "TX-000027",
+        "TX-000029"
+      ],
+      "correlation_ids": [
+        "CORR-003-001",
+        "CORR-003-003",
+        "CORR-003-005",
+        "CORR-003-007",
+        "CORR-003-009"
+      ],
+      "reserved_log_refs": [
+        "LOG-00011",
+        "LOG-00012",
+        "LOG-00013",
+        "LOG-00014",
+        "LOG-00015",
+        "LOG-00016",
+        "LOG-00017"
+      ],
+      "reserved_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ]
+    },
+    {
+      "scenario_id": "SCN-004",
+      "title": "Missing Transaction Details (CORP111)",
+      "incident_category": "missing_transaction_details",
+      "primary_corporate_id": "CORP111",
+      "primary_service": "schema-ingest-service",
+      "error_code": "ERR_MISSING_REQUIRED_FIELD",
+      "transaction_ids": [
+        "TX-000031",
+        "TX-000032",
+        "TX-000033",
+        "TX-000034",
+        "TX-000035",
+        "TX-000036",
+        "TX-000037",
+        "TX-000038",
+        "TX-000039",
+        "TX-000040"
+      ],
+      "correlation_ids": [
+        "CORR-004-002",
+        "CORR-004-004",
+        "CORR-004-006",
+        "CORR-004-008",
+        "CORR-004-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00018",
+        "LOG-00019",
+        "LOG-00020",
+        "LOG-00021",
+        "LOG-00022"
+      ],
+      "reserved_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ]
+    },
+    {
+      "scenario_id": "SCN-005",
+      "title": "Database Timeout (CORP114)",
+      "incident_category": "database_timeout",
+      "primary_corporate_id": "CORP114",
+      "primary_service": "ledger-db-gateway",
+      "error_code": "ERR_DB_TIMEOUT",
+      "transaction_ids": [
+        "TX-000041",
+        "TX-000042",
+        "TX-000043",
+        "TX-000044",
+        "TX-000045",
+        "TX-000046",
+        "TX-000047",
+        "TX-000048",
+        "TX-000049",
+        "TX-000050"
+      ],
+      "correlation_ids": [
+        "CORR-005-001",
+        "CORR-005-002",
+        "CORR-005-003",
+        "CORR-005-004",
+        "CORR-005-005",
+        "CORR-005-006",
+        "CORR-005-007",
+        "CORR-005-008",
+        "CORR-005-009",
+        "CORR-005-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00023",
+        "LOG-00024",
+        "LOG-00025",
+        "LOG-00026"
+      ],
+      "reserved_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ]
+    },
+    {
+      "scenario_id": "SCN-006",
+      "title": "Api Failure (CORP103)",
+      "incident_category": "api_failure",
+      "primary_corporate_id": "CORP103",
+      "primary_service": "payments-api-gateway",
+      "error_code": "ERR_UPSTREAM_503",
+      "transaction_ids": [
+        "TX-000051",
+        "TX-000052",
+        "TX-000053",
+        "TX-000054",
+        "TX-000055",
+        "TX-000056",
+        "TX-000057",
+        "TX-000058",
+        "TX-000059",
+        "TX-000060"
+      ],
+      "correlation_ids": [
+        "CORR-006-001",
+        "CORR-006-002",
+        "CORR-006-003",
+        "CORR-006-004",
+        "CORR-006-005",
+        "CORR-006-006",
+        "CORR-006-007",
+        "CORR-006-008",
+        "CORR-006-009",
+        "CORR-006-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00027",
+        "LOG-00028",
+        "LOG-00029",
+        "LOG-00030"
+      ],
+      "reserved_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ]
+    },
+    {
+      "scenario_id": "SCN-007",
+      "title": "Invalid Account Reference (CORP106)",
+      "incident_category": "invalid_account_reference",
+      "primary_corporate_id": "CORP106",
+      "primary_service": "account-registry-service",
+      "error_code": "ERR_INVALID_ACCOUNT",
+      "transaction_ids": [
+        "TX-000061",
+        "TX-000062",
+        "TX-000063",
+        "TX-000064",
+        "TX-000065",
+        "TX-000066",
+        "TX-000067",
+        "TX-000068",
+        "TX-000069",
+        "TX-000070"
+      ],
+      "correlation_ids": [
+        "CORR-007-001",
+        "CORR-007-002",
+        "CORR-007-003",
+        "CORR-007-004",
+        "CORR-007-005",
+        "CORR-007-006",
+        "CORR-007-007",
+        "CORR-007-008",
+        "CORR-007-009",
+        "CORR-007-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00031",
+        "LOG-00032",
+        "LOG-00033",
+        "LOG-00034",
+        "LOG-00035",
+        "LOG-00036",
+        "LOG-00037"
+      ],
+      "reserved_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ]
+    },
+    {
+      "scenario_id": "SCN-008",
+      "title": "Amount Mismatch (CORP109)",
+      "incident_category": "amount_mismatch",
+      "primary_corporate_id": "CORP109",
+      "primary_service": "reconciliation-service",
+      "error_code": "ERR_AMOUNT_MISMATCH",
+      "transaction_ids": [
+        "TX-000071",
+        "TX-000072",
+        "TX-000073",
+        "TX-000074",
+        "TX-000075",
+        "TX-000076",
+        "TX-000077",
+        "TX-000078",
+        "TX-000079",
+        "TX-000080"
+      ],
+      "correlation_ids": [
+        "CORR-008-001",
+        "CORR-008-002",
+        "CORR-008-003",
+        "CORR-008-004",
+        "CORR-008-005",
+        "CORR-008-006",
+        "CORR-008-007",
+        "CORR-008-008",
+        "CORR-008-009",
+        "CORR-008-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00038",
+        "LOG-00039",
+        "LOG-00040",
+        "LOG-00041",
+        "LOG-00042",
+        "LOG-00043"
+      ],
+      "reserved_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ]
+    },
+    {
+      "scenario_id": "SCN-009",
+      "title": "Authentication Failure (CORP112)",
+      "incident_category": "authentication_failure",
+      "primary_corporate_id": "CORP112",
+      "primary_service": "auth-token-service",
+      "error_code": "ERR_AUTH_TOKEN_EXPIRED",
+      "transaction_ids": [
+        "TX-000081",
+        "TX-000082",
+        "TX-000083",
+        "TX-000084",
+        "TX-000085",
+        "TX-000086",
+        "TX-000087",
+        "TX-000088",
+        "TX-000089",
+        "TX-000090"
+      ],
+      "correlation_ids": [
+        "CORR-009-001",
+        "CORR-009-002",
+        "CORR-009-003",
+        "CORR-009-004",
+        "CORR-009-005",
+        "CORR-009-006",
+        "CORR-009-007",
+        "CORR-009-008",
+        "CORR-009-009",
+        "CORR-009-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00044",
+        "LOG-00045",
+        "LOG-00046",
+        "LOG-00047",
+        "LOG-00048",
+        "LOG-00049",
+        "LOG-00050"
+      ],
+      "reserved_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ]
+    },
+    {
+      "scenario_id": "SCN-010",
+      "title": "Downstream Service Failure (CORP101)",
+      "incident_category": "downstream_service_failure",
+      "primary_corporate_id": "CORP101",
+      "primary_service": "clearing-house-adapter",
+      "error_code": "ERR_DOWNSTREAM_REJECT",
+      "transaction_ids": [
+        "TX-000091",
+        "TX-000092",
+        "TX-000093",
+        "TX-000094",
+        "TX-000095",
+        "TX-000096",
+        "TX-000097",
+        "TX-000098",
+        "TX-000099",
+        "TX-000100"
+      ],
+      "correlation_ids": [
+        "CORR-010-001",
+        "CORR-010-002",
+        "CORR-010-003",
+        "CORR-010-004",
+        "CORR-010-005",
+        "CORR-010-006",
+        "CORR-010-007",
+        "CORR-010-008",
+        "CORR-010-009",
+        "CORR-010-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00051",
+        "LOG-00052",
+        "LOG-00053",
+        "LOG-00054",
+        "LOG-00055"
+      ],
+      "reserved_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ]
+    },
+    {
+      "scenario_id": "SCN-011",
+      "title": "Invalid Corporate Id (CORP104)",
+      "incident_category": "invalid_corporate_id",
+      "primary_corporate_id": "CORP104",
+      "primary_service": "entity-validation-service",
+      "error_code": "ERR_CORP_NOT_FOUND",
+      "transaction_ids": [
+        "TX-000101",
+        "TX-000102",
+        "TX-000103",
+        "TX-000104",
+        "TX-000105",
+        "TX-000106",
+        "TX-000107",
+        "TX-000108",
+        "TX-000109",
+        "TX-000110"
+      ],
+      "correlation_ids": [
+        "CORR-011-001",
+        "CORR-011-002",
+        "CORR-011-003",
+        "CORR-011-004",
+        "CORR-011-005",
+        "CORR-011-006",
+        "CORR-011-007",
+        "CORR-011-008",
+        "CORR-011-009",
+        "CORR-011-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00056",
+        "LOG-00057",
+        "LOG-00058",
+        "LOG-00059",
+        "LOG-00060",
+        "LOG-00061"
+      ],
+      "reserved_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ]
+    },
+    {
+      "scenario_id": "SCN-012",
+      "title": "Legal Entity Mismatch (CORP107)",
+      "incident_category": "legal_entity_mismatch",
+      "primary_corporate_id": "CORP107",
+      "primary_service": "entity-routing-service",
+      "error_code": "ERR_LEGAL_ENTITY_MISMATCH",
+      "transaction_ids": [
+        "TX-000111",
+        "TX-000112",
+        "TX-000113",
+        "TX-000114",
+        "TX-000115",
+        "TX-000116",
+        "TX-000117",
+        "TX-000118",
+        "TX-000119",
+        "TX-000120"
+      ],
+      "correlation_ids": [
+        "CORR-012-001",
+        "CORR-012-002",
+        "CORR-012-003",
+        "CORR-012-004",
+        "CORR-012-005",
+        "CORR-012-006",
+        "CORR-012-007",
+        "CORR-012-008",
+        "CORR-012-009",
+        "CORR-012-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00062",
+        "LOG-00063",
+        "LOG-00064",
+        "LOG-00065",
+        "LOG-00066"
+      ],
+      "reserved_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ]
+    },
+    {
+      "scenario_id": "SCN-013",
+      "title": "Duplicate Transactions (CORP110)",
+      "incident_category": "duplicate_transactions",
+      "primary_corporate_id": "CORP110",
+      "primary_service": "idempotency-service",
+      "error_code": "ERR_DUPLICATE_TX_ID",
+      "transaction_ids": [
+        "TX-000121",
+        "TX-000123",
+        "TX-000125",
+        "TX-000127",
+        "TX-000129"
+      ],
+      "correlation_ids": [
+        "CORR-013-001",
+        "CORR-013-003",
+        "CORR-013-005",
+        "CORR-013-007",
+        "CORR-013-009"
+      ],
+      "reserved_log_refs": [
+        "LOG-00067",
+        "LOG-00068",
+        "LOG-00069",
+        "LOG-00070",
+        "LOG-00071",
+        "LOG-00072",
+        "LOG-00073"
+      ],
+      "reserved_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ]
+    },
+    {
+      "scenario_id": "SCN-014",
+      "title": "Missing Transaction Details (CORP113)",
+      "incident_category": "missing_transaction_details",
+      "primary_corporate_id": "CORP113",
+      "primary_service": "schema-ingest-service",
+      "error_code": "ERR_MISSING_REQUIRED_FIELD",
+      "transaction_ids": [
+        "TX-000131",
+        "TX-000132",
+        "TX-000133",
+        "TX-000134",
+        "TX-000135",
+        "TX-000136",
+        "TX-000137",
+        "TX-000138",
+        "TX-000139",
+        "TX-000140"
+      ],
+      "correlation_ids": [
+        "CORR-014-002",
+        "CORR-014-004",
+        "CORR-014-006",
+        "CORR-014-008",
+        "CORR-014-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00074",
+        "LOG-00075",
+        "LOG-00076",
+        "LOG-00077"
+      ],
+      "reserved_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ]
+    },
+    {
+      "scenario_id": "SCN-015",
+      "title": "Database Timeout (CORP102)",
+      "incident_category": "database_timeout",
+      "primary_corporate_id": "CORP102",
+      "primary_service": "ledger-db-gateway",
+      "error_code": "ERR_DB_TIMEOUT",
+      "transaction_ids": [
+        "TX-000141",
+        "TX-000142",
+        "TX-000143",
+        "TX-000144",
+        "TX-000145",
+        "TX-000146",
+        "TX-000147",
+        "TX-000148",
+        "TX-000149",
+        "TX-000150"
+      ],
+      "correlation_ids": [
+        "CORR-015-001",
+        "CORR-015-002",
+        "CORR-015-003",
+        "CORR-015-004",
+        "CORR-015-005",
+        "CORR-015-006",
+        "CORR-015-007",
+        "CORR-015-008",
+        "CORR-015-009",
+        "CORR-015-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00078",
+        "LOG-00079",
+        "LOG-00080",
+        "LOG-00081",
+        "LOG-00082",
+        "LOG-00083",
+        "LOG-00084"
+      ],
+      "reserved_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ]
+    },
+    {
+      "scenario_id": "SCN-016",
+      "title": "Api Failure (CORP105)",
+      "incident_category": "api_failure",
+      "primary_corporate_id": "CORP105",
+      "primary_service": "payments-api-gateway",
+      "error_code": "ERR_UPSTREAM_503",
+      "transaction_ids": [
+        "TX-000151",
+        "TX-000152",
+        "TX-000153",
+        "TX-000154",
+        "TX-000155",
+        "TX-000156",
+        "TX-000157",
+        "TX-000158",
+        "TX-000159",
+        "TX-000160"
+      ],
+      "correlation_ids": [
+        "CORR-016-001",
+        "CORR-016-002",
+        "CORR-016-003",
+        "CORR-016-004",
+        "CORR-016-005",
+        "CORR-016-006",
+        "CORR-016-007",
+        "CORR-016-008",
+        "CORR-016-009",
+        "CORR-016-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00085",
+        "LOG-00086",
+        "LOG-00087",
+        "LOG-00088",
+        "LOG-00089",
+        "LOG-00090",
+        "LOG-00091"
+      ],
+      "reserved_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ]
+    },
+    {
+      "scenario_id": "SCN-017",
+      "title": "Invalid Account Reference (CORP108)",
+      "incident_category": "invalid_account_reference",
+      "primary_corporate_id": "CORP108",
+      "primary_service": "account-registry-service",
+      "error_code": "ERR_INVALID_ACCOUNT",
+      "transaction_ids": [
+        "TX-000161",
+        "TX-000162",
+        "TX-000163",
+        "TX-000164",
+        "TX-000165",
+        "TX-000166",
+        "TX-000167",
+        "TX-000168",
+        "TX-000169",
+        "TX-000170"
+      ],
+      "correlation_ids": [
+        "CORR-017-001",
+        "CORR-017-002",
+        "CORR-017-003",
+        "CORR-017-004",
+        "CORR-017-005",
+        "CORR-017-006",
+        "CORR-017-007",
+        "CORR-017-008",
+        "CORR-017-009",
+        "CORR-017-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00092",
+        "LOG-00093",
+        "LOG-00094",
+        "LOG-00095"
+      ],
+      "reserved_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ]
+    },
+    {
+      "scenario_id": "SCN-018",
+      "title": "Amount Mismatch (CORP111)",
+      "incident_category": "amount_mismatch",
+      "primary_corporate_id": "CORP111",
+      "primary_service": "reconciliation-service",
+      "error_code": "ERR_AMOUNT_MISMATCH",
+      "transaction_ids": [
+        "TX-000171",
+        "TX-000172",
+        "TX-000173",
+        "TX-000174",
+        "TX-000175",
+        "TX-000176",
+        "TX-000177",
+        "TX-000178",
+        "TX-000179",
+        "TX-000180"
+      ],
+      "correlation_ids": [
+        "CORR-018-001",
+        "CORR-018-002",
+        "CORR-018-003",
+        "CORR-018-004",
+        "CORR-018-005",
+        "CORR-018-006",
+        "CORR-018-007",
+        "CORR-018-008",
+        "CORR-018-009",
+        "CORR-018-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00096",
+        "LOG-00097",
+        "LOG-00098",
+        "LOG-00099",
+        "LOG-00100",
+        "LOG-00101",
+        "LOG-00102"
+      ],
+      "reserved_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ]
+    },
+    {
+      "scenario_id": "SCN-019",
+      "title": "Authentication Failure (CORP114)",
+      "incident_category": "authentication_failure",
+      "primary_corporate_id": "CORP114",
+      "primary_service": "auth-token-service",
+      "error_code": "ERR_AUTH_TOKEN_EXPIRED",
+      "transaction_ids": [
+        "TX-000181",
+        "TX-000182",
+        "TX-000183",
+        "TX-000184",
+        "TX-000185",
+        "TX-000186",
+        "TX-000187",
+        "TX-000188",
+        "TX-000189",
+        "TX-000190"
+      ],
+      "correlation_ids": [
+        "CORR-019-001",
+        "CORR-019-002",
+        "CORR-019-003",
+        "CORR-019-004",
+        "CORR-019-005",
+        "CORR-019-006",
+        "CORR-019-007",
+        "CORR-019-008",
+        "CORR-019-009",
+        "CORR-019-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00103",
+        "LOG-00104",
+        "LOG-00105",
+        "LOG-00106",
+        "LOG-00107"
+      ],
+      "reserved_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ]
+    },
+    {
+      "scenario_id": "SCN-020",
+      "title": "Downstream Service Failure (CORP103)",
+      "incident_category": "downstream_service_failure",
+      "primary_corporate_id": "CORP103",
+      "primary_service": "clearing-house-adapter",
+      "error_code": "ERR_DOWNSTREAM_REJECT",
+      "transaction_ids": [
+        "TX-000191",
+        "TX-000192",
+        "TX-000193",
+        "TX-000194",
+        "TX-000195",
+        "TX-000196",
+        "TX-000197",
+        "TX-000198",
+        "TX-000199",
+        "TX-000200"
+      ],
+      "correlation_ids": [
+        "CORR-020-001",
+        "CORR-020-002",
+        "CORR-020-003",
+        "CORR-020-004",
+        "CORR-020-005",
+        "CORR-020-006",
+        "CORR-020-007",
+        "CORR-020-008",
+        "CORR-020-009",
+        "CORR-020-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00108",
+        "LOG-00109",
+        "LOG-00110",
+        "LOG-00111"
+      ],
+      "reserved_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ]
+    },
+    {
+      "scenario_id": "SCN-021",
+      "title": "Invalid Corporate Id (CORP115)",
+      "incident_category": "invalid_corporate_id",
+      "primary_corporate_id": "CORP115",
+      "primary_service": "entity-validation-service",
+      "error_code": "ERR_CORP_NOT_FOUND",
+      "transaction_ids": [
+        "TX-000201",
+        "TX-000202",
+        "TX-000203",
+        "TX-000204",
+        "TX-000205",
+        "TX-000206",
+        "TX-000207",
+        "TX-000208",
+        "TX-000209",
+        "TX-000210"
+      ],
+      "correlation_ids": [
+        "CORR-021-001",
+        "CORR-021-002",
+        "CORR-021-003",
+        "CORR-021-004",
+        "CORR-021-005",
+        "CORR-021-006",
+        "CORR-021-007",
+        "CORR-021-008",
+        "CORR-021-009",
+        "CORR-021-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00112",
+        "LOG-00113",
+        "LOG-00114",
+        "LOG-00115",
+        "LOG-00116",
+        "LOG-00117"
+      ],
+      "reserved_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ]
+    },
+    {
+      "scenario_id": "SCN-022",
+      "title": "Legal Entity Mismatch (CORP109)",
+      "incident_category": "legal_entity_mismatch",
+      "primary_corporate_id": "CORP109",
+      "primary_service": "entity-routing-service",
+      "error_code": "ERR_LEGAL_ENTITY_MISMATCH",
+      "transaction_ids": [
+        "TX-000211",
+        "TX-000212",
+        "TX-000213",
+        "TX-000214",
+        "TX-000215",
+        "TX-000216",
+        "TX-000217",
+        "TX-000218",
+        "TX-000219",
+        "TX-000220"
+      ],
+      "correlation_ids": [
+        "CORR-022-001",
+        "CORR-022-002",
+        "CORR-022-003",
+        "CORR-022-004",
+        "CORR-022-005",
+        "CORR-022-006",
+        "CORR-022-007",
+        "CORR-022-008",
+        "CORR-022-009",
+        "CORR-022-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00118",
+        "LOG-00119",
+        "LOG-00120",
+        "LOG-00121",
+        "LOG-00122",
+        "LOG-00123"
+      ],
+      "reserved_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ]
+    },
+    {
+      "scenario_id": "SCN-023",
+      "title": "Duplicate Transactions (CORP112)",
+      "incident_category": "duplicate_transactions",
+      "primary_corporate_id": "CORP112",
+      "primary_service": "idempotency-service",
+      "error_code": "ERR_DUPLICATE_TX_ID",
+      "transaction_ids": [
+        "TX-000221",
+        "TX-000223",
+        "TX-000225",
+        "TX-000227",
+        "TX-000229"
+      ],
+      "correlation_ids": [
+        "CORR-023-001",
+        "CORR-023-003",
+        "CORR-023-005",
+        "CORR-023-007",
+        "CORR-023-009"
+      ],
+      "reserved_log_refs": [
+        "LOG-00124",
+        "LOG-00125",
+        "LOG-00126",
+        "LOG-00127",
+        "LOG-00128",
+        "LOG-00129"
+      ],
+      "reserved_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ]
+    },
+    {
+      "scenario_id": "SCN-024",
+      "title": "Missing Transaction Details (CORP101)",
+      "incident_category": "missing_transaction_details",
+      "primary_corporate_id": "CORP101",
+      "primary_service": "schema-ingest-service",
+      "error_code": "ERR_MISSING_REQUIRED_FIELD",
+      "transaction_ids": [
+        "TX-000231",
+        "TX-000232",
+        "TX-000233",
+        "TX-000234",
+        "TX-000235",
+        "TX-000236",
+        "TX-000237",
+        "TX-000238",
+        "TX-000239",
+        "TX-000240"
+      ],
+      "correlation_ids": [
+        "CORR-024-002",
+        "CORR-024-004",
+        "CORR-024-006",
+        "CORR-024-008",
+        "CORR-024-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00130",
+        "LOG-00131",
+        "LOG-00132",
+        "LOG-00133",
+        "LOG-00134",
+        "LOG-00135"
+      ],
+      "reserved_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ]
+    },
+    {
+      "scenario_id": "SCN-025",
+      "title": "Database Timeout (CORP104)",
+      "incident_category": "database_timeout",
+      "primary_corporate_id": "CORP104",
+      "primary_service": "ledger-db-gateway",
+      "error_code": "ERR_DB_TIMEOUT",
+      "transaction_ids": [
+        "TX-000241",
+        "TX-000242",
+        "TX-000243",
+        "TX-000244",
+        "TX-000245",
+        "TX-000246",
+        "TX-000247",
+        "TX-000248",
+        "TX-000249",
+        "TX-000250"
+      ],
+      "correlation_ids": [
+        "CORR-025-001",
+        "CORR-025-002",
+        "CORR-025-003",
+        "CORR-025-004",
+        "CORR-025-005",
+        "CORR-025-006",
+        "CORR-025-007",
+        "CORR-025-008",
+        "CORR-025-009",
+        "CORR-025-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00136",
+        "LOG-00137",
+        "LOG-00138",
+        "LOG-00139",
+        "LOG-00140"
+      ],
+      "reserved_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ]
+    },
+    {
+      "scenario_id": "SCN-026",
+      "title": "Api Failure (CORP107)",
+      "incident_category": "api_failure",
+      "primary_corporate_id": "CORP107",
+      "primary_service": "payments-api-gateway",
+      "error_code": "ERR_UPSTREAM_503",
+      "transaction_ids": [
+        "TX-000251",
+        "TX-000252",
+        "TX-000253",
+        "TX-000254",
+        "TX-000255",
+        "TX-000256",
+        "TX-000257",
+        "TX-000258",
+        "TX-000259",
+        "TX-000260"
+      ],
+      "correlation_ids": [
+        "CORR-026-001",
+        "CORR-026-002",
+        "CORR-026-003",
+        "CORR-026-004",
+        "CORR-026-005",
+        "CORR-026-006",
+        "CORR-026-007",
+        "CORR-026-008",
+        "CORR-026-009",
+        "CORR-026-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00141",
+        "LOG-00142",
+        "LOG-00143",
+        "LOG-00144",
+        "LOG-00145"
+      ],
+      "reserved_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ]
+    },
+    {
+      "scenario_id": "SCN-027",
+      "title": "Invalid Account Reference (CORP110)",
+      "incident_category": "invalid_account_reference",
+      "primary_corporate_id": "CORP110",
+      "primary_service": "account-registry-service",
+      "error_code": "ERR_INVALID_ACCOUNT",
+      "transaction_ids": [
+        "TX-000261",
+        "TX-000262",
+        "TX-000263",
+        "TX-000264",
+        "TX-000265",
+        "TX-000266",
+        "TX-000267",
+        "TX-000268",
+        "TX-000269",
+        "TX-000270"
+      ],
+      "correlation_ids": [
+        "CORR-027-001",
+        "CORR-027-002",
+        "CORR-027-003",
+        "CORR-027-004",
+        "CORR-027-005",
+        "CORR-027-006",
+        "CORR-027-007",
+        "CORR-027-008",
+        "CORR-027-009",
+        "CORR-027-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00146",
+        "LOG-00147",
+        "LOG-00148",
+        "LOG-00149",
+        "LOG-00150",
+        "LOG-00151",
+        "LOG-00152"
+      ],
+      "reserved_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ]
+    },
+    {
+      "scenario_id": "SCN-028",
+      "title": "Amount Mismatch (CORP113)",
+      "incident_category": "amount_mismatch",
+      "primary_corporate_id": "CORP113",
+      "primary_service": "reconciliation-service",
+      "error_code": "ERR_AMOUNT_MISMATCH",
+      "transaction_ids": [
+        "TX-000271",
+        "TX-000272",
+        "TX-000273",
+        "TX-000274",
+        "TX-000275",
+        "TX-000276",
+        "TX-000277",
+        "TX-000278",
+        "TX-000279",
+        "TX-000280"
+      ],
+      "correlation_ids": [
+        "CORR-028-001",
+        "CORR-028-002",
+        "CORR-028-003",
+        "CORR-028-004",
+        "CORR-028-005",
+        "CORR-028-006",
+        "CORR-028-007",
+        "CORR-028-008",
+        "CORR-028-009",
+        "CORR-028-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00153",
+        "LOG-00154",
+        "LOG-00155",
+        "LOG-00156",
+        "LOG-00157",
+        "LOG-00158",
+        "LOG-00159"
+      ],
+      "reserved_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ]
+    },
+    {
+      "scenario_id": "SCN-029",
+      "title": "Authentication Failure (CORP102)",
+      "incident_category": "authentication_failure",
+      "primary_corporate_id": "CORP102",
+      "primary_service": "auth-token-service",
+      "error_code": "ERR_AUTH_TOKEN_EXPIRED",
+      "transaction_ids": [
+        "TX-000281",
+        "TX-000282",
+        "TX-000283",
+        "TX-000284",
+        "TX-000285",
+        "TX-000286",
+        "TX-000287",
+        "TX-000288",
+        "TX-000289",
+        "TX-000290"
+      ],
+      "correlation_ids": [
+        "CORR-029-001",
+        "CORR-029-002",
+        "CORR-029-003",
+        "CORR-029-004",
+        "CORR-029-005",
+        "CORR-029-006",
+        "CORR-029-007",
+        "CORR-029-008",
+        "CORR-029-009",
+        "CORR-029-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00160",
+        "LOG-00161",
+        "LOG-00162",
+        "LOG-00163",
+        "LOG-00164",
+        "LOG-00165",
+        "LOG-00166"
+      ],
+      "reserved_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ]
+    },
+    {
+      "scenario_id": "SCN-030",
+      "title": "Downstream Service Failure (CORP105)",
+      "incident_category": "downstream_service_failure",
+      "primary_corporate_id": "CORP105",
+      "primary_service": "clearing-house-adapter",
+      "error_code": "ERR_DOWNSTREAM_REJECT",
+      "transaction_ids": [
+        "TX-000291",
+        "TX-000292",
+        "TX-000293",
+        "TX-000294",
+        "TX-000295",
+        "TX-000296",
+        "TX-000297",
+        "TX-000298",
+        "TX-000299",
+        "TX-000300"
+      ],
+      "correlation_ids": [
+        "CORR-030-001",
+        "CORR-030-002",
+        "CORR-030-003",
+        "CORR-030-004",
+        "CORR-030-005",
+        "CORR-030-006",
+        "CORR-030-007",
+        "CORR-030-008",
+        "CORR-030-009",
+        "CORR-030-010"
+      ],
+      "reserved_log_refs": [
+        "LOG-00167",
+        "LOG-00168",
+        "LOG-00169",
+        "LOG-00170",
+        "LOG-00171",
+        "LOG-00172",
+        "LOG-00173"
+      ],
+      "reserved_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ]
+    }
+  ]
+}

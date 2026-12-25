@@ -1,0 +1,83 @@
+{
+  "phase": "phase_5_ollama_live_eval",
+  "model_name": "qwen2.5:3b",
+  "num_ctx": 2048,
+  "blind_scenarios_tested": 5,
+  "ollama_llm_succeeded": 5,
+  "deterministic_accuracy": 1.0,
+  "llm_pipeline_accuracy": 1.0,
+  "avg_deterministic_latency_ms": 8.17,
+  "avg_ollama_latency_ms": 36072.69,
+  "avg_tokens_generated": 289.8,
+  "approx_tokens_per_sec": 8.03,
+  "ungrounded_citations_stripped": 0,
+  "python_peak_rss_mb": 81.96,
+  "note": "Real sequential local Ollama inference (no mocks). python_peak_rss_mb excludes the separate Ollama server process.",
+  "results": [
+    {
+      "fault_key": "api_failure",
+      "incident_id": "INC-LIVE-CA12CF",
+      "det_category": "api_failure",
+      "det_latency_ms": 9.24,
+      "llm_category": "api_failure",
+      "llm_synthesis_mode": "ollama_llm",
+      "llm_fallback_reason": null,
+      "llm_latency_ms": 40128.05,
+      "llm_tokens_generated": 334,
+      "ungrounded_citations_stripped": 0,
+      "llm_summary_excerpt": "The corporate ID CORP102 experienced unexplained failures for transactions TX-LIVE-CA12CF-01, TX-LIVE-CA12CF-02, and TX-LIVE-CA12CF-03. The failures were categorized as API failures, specifically due to ERR_UPSTREAM_503 "
+    },
+    {
+      "fault_key": "authentication_failure",
+      "incident_id": "INC-LIVE-ACA88A",
+      "det_category": "authentication_failure",
+      "det_latency_ms": 10.47,
+      "llm_category": "authentication_failure",
+      "llm_synthesis_mode": "ollama_llm",
+      "llm_fallback_reason": null,
+      "llm_latency_ms": 33358.83,
+      "llm_tokens_generated": 266,
+      "ungrounded_citations_stripped": 0,
+      "llm_summary_excerpt": "The corporate ID CORP102 has experienced authentication failures for transactions TX-LIVE-ACA88A-01, TX-LIVE-ACA88A-02, and TX-LIVE-ACA88A-03, resulting in ERR_AUTH_TOKEN_EXPIRED errors. These errors are due to credentia"
+    },
+    {
+      "fault_key": "database_timeout",
+      "incident_id": "INC-LIVE-A3AD6A",
+      "det_category": "database_timeout",
+      "det_latency_ms": 6.0,
+      "llm_category": "database_timeout",
+      "llm_synthesis_mode": "ollama_llm",
+      "llm_fallback_reason": null,
+      "llm_latency_ms": 33576.13,
+      "llm_tokens_generated": 241,
+      "ungrounded_citations_stripped": 0,
+      "llm_summary_excerpt": "The corporate ID CORP102 experienced database timeouts (ERR_DB_TIMEOUT) for transactions TX-LIVE-A3AD6A-01, TX-LIVE-A3AD6A-02, and TX-LIVE-A3AD6A-03. The root cause is likely due to database lock contention and connectio"
+    },
+    {
+      "fault_key": "downstream_service_failure",
+      "incident_id": "INC-LIVE-029067",
+      "det_category": "downstream_service_failure",
+      "det_latency_ms": 5.32,
+      "llm_category": "downstream_service_failure",
+      "llm_synthesis_mode": "ollama_llm",
+      "llm_fallback_reason": null,
+      "llm_latency_ms": 40367.41,
+      "llm_tokens_generated": 337,
+      "ungrounded_citations_stripped": 0,
+      "llm_summary_excerpt": "The root cause of the unexplained failures for corporate ID CORP102 (TX-LIVE-029067-01, TX-LIVE-029067-02, TX-LIVE-029067-03) is likely due to downstream Clearing-House rejections. The sample logs indicate that the downs"
+    },
+    {
+      "fault_key": "legal_entity_mismatch",
+      "incident_id": "INC-LIVE-84472C",
+      "det_category": "legal_entity_mismatch",
+      "det_latency_ms": 9.84,
+      "llm_category": "legal_entity_mismatch",
+      "llm_synthesis_mode": "ollama_llm",
+      "llm_fallback_reason": null,
+      "llm_latency_ms": 32933.05,
+      "llm_tokens_generated": 271,
+      "ungrounded_citations_stripped": 0,
+      "llm_summary_excerpt": "The root cause of the unexplained failures for corporate ID CORP102 (TX-LIVE-84472C-01, TX-LIVE-84472C-02, TX-LIVE-84472C-03) is a legal entity mismatch issue. This is evident from the telemetry logs indicating ERR_LEGAL"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Runbook: Invalid Corporate ID & Onboarding Sync Failures
+Service: entity-validation-service
+Error Code: ERR_CORP_NOT_FOUND
+
+Scope: entity-validation-service validation failures returning ERR_CORP_NOT_FOUND.
+
+Symptoms:
+Incoming payment batches fail pre-settlement validation because the referenced corporate_id is missing from the corporate_entities master registry or marked INACTIVE.
+
+Common Root Causes:
+1. Onboarding sync feed omitted newly provisioned corporate IDs or lagged behind ERP go-live.
+2. Decommissioned corporate IDs remained active inside scheduled upstream ERP payment batches.
+3. Prefix drift or manual typos in regional corporate ID mapping tables.
+
+Investigation Checklist:
+Verify corporate_id existence and status in corporate_entities. Cross-check ingestion run logs for sync gaps, and correlate failed tx_ids using correlation_id inside entity-validation-service.
+
+Remediation Actions:
+Re-run the corporate master sync feed, deactivate stale ERP templates referencing closed entities, and require human approval before replaying rejected payment batches.

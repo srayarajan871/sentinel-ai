@@ -1,0 +1,4 @@
+mode,k,precision_at_k,recall_at_k,mrr,avg_latency_ms
+fts,@1,0.7,0.35,0.85,0.64
+fts,@3,0.6333,0.95,0.85,0.64
+fts,@5,0.4,1.0,0.85,0.64

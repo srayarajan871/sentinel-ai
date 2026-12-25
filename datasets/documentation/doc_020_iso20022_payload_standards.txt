@@ -1,0 +1,7 @@
+Reference: ISO-20022 Remittance & Cutoff Window Rules
+Service: clearing-house-adapter
+Error Code: ERR_DOWNSTREAM_REJECT
+
+Downstream clearing rails require ASCII-safe remittance descriptors, valid BIC/account routing metadata, and submission prior to regional cutoff deadlines.
+
+Violations surface as ERR_DOWNSTREAM_REJECT with payload metadata downstream_code=ISO20022_REJECT. Queue rejected entries for next-window resubmission only after data sanitization.

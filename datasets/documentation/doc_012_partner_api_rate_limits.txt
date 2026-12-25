@@ -1,0 +1,7 @@
+Reference: Partner Clearing API SLA & Circuit Breakers
+Service: payments-api-gateway
+Error Code: ERR_UPSTREAM_503
+
+External clearing partners enforce strict burst limits and scheduled maintenance windows.
+
+When rate-limit headroom drops below 20 percent, payments-api-gateway emits WARNING telemetry. Respect Retry-After headers and route eligible traffic through secondary clearing rails only with approved failover runbook authorization.

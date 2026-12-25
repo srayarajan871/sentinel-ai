@@ -1,0 +1,7 @@
+SOP: Treasury Account Rotation & Settlement Cutover
+Service: account-registry-service
+Error Code: ERR_INVALID_ACCOUNT
+
+Before closing an active settlement account, treasury operations must migrate all recurring payment mandates and confirm zero pending batches reference the old account_id.
+
+Maintain dual-account overlap for 7 business days and alert engineering on any ERR_INVALID_ACCOUNT spikes during cutover.

@@ -1,0 +1,10 @@
+Architecture Guide: Subsidiary Legal Entity Mapping
+Service: entity-routing-service
+Error Code: ERR_LEGAL_ENTITY_MISMATCH
+
+This guide documents authoritative legal entity code mapping across US, EU, GB, IN, and APAC regions.
+
+Each corporate_id binds to exactly one active legal_entity_code in corporate_entities. Compliance pre-checks reject any payment where transaction header legal_entity_code diverges.
+
+Post-Merger Checklist:
+Update entity-routing-service config, invalidate downstream caches within 15 minutes, and monitor ERR_LEGAL_ENTITY_MISMATCH error rates for 48 hours after cutover.

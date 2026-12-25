@@ -1,0 +1,16 @@
+Runbook: Duplicate Transaction IDs & Idempotency Guard
+Service: idempotency-service
+Error Code: ERR_DUPLICATE_TX_ID
+
+Scope: idempotency-service duplicate transaction suppression (ERR_DUPLICATE_TX_ID).
+
+Symptoms:
+CSV ingestion or API submission reports skipped duplicate tx_id entries and records DUPLICATE_TRANSACTION_ID findings.
+
+Common Root Causes:
+1. Client retry loop re-submitted identical tx_id without polling settlement status.
+2. Message broker redelivered an accepted batch after consumer acknowledgement timeout.
+3. Overlapping cron schedulers processed the same nightly settlement file twice.
+
+Remediation:
+Keep the canonical first transaction record intact. Never delete idempotency keys manually. Fix client exponential backoff, increase consumer ack timeout, and add file-lock guards on schedulers.

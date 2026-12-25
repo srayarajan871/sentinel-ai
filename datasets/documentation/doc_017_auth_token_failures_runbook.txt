@@ -1,0 +1,13 @@
+Runbook: Authentication Failures & Expired Bearer Tokens
+Service: auth-token-service
+Error Code: ERR_AUTH_TOKEN_EXPIRED
+
+Scope: auth-token-service HTTP 401 rejections and ERR_AUTH_TOKEN_EXPIRED errors.
+
+Common Root Causes:
+1. Rotated client API secret was not propagated to batch settlement workers.
+2. OAuth token refresh race condition served expired bearer tokens under burst concurrency.
+3. Worker node NTP clock skew broke JWT nbf/iat validation windows.
+
+Remediation:
+Verify secret propagation version, serialize token refresh with single-flight locking, and confirm NTP drift across worker nodes stays below 500ms.

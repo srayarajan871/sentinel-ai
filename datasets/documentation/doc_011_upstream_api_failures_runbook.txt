@@ -1,0 +1,13 @@
+Runbook: Payments API Gateway 503/502/429 Failures
+Service: payments-api-gateway
+Error Code: ERR_UPSTREAM_503
+
+Scope: payments-api-gateway upstream HTTP failures (ERR_UPSTREAM_503, 502, 429).
+
+Common Root Causes:
+1. Partner clearing API returned HTTP 503 during unannounced maintenance.
+2. External FX quote endpoint rate-limited burst requests with HTTP 429.
+3. Malformed TLS renegotiation caused intermittent HTTP 502 gateway resets.
+
+Remediation:
+Confirm partner status page, apply token-bucket rate limiting and exponential backoff, and verify circuit breaker half-open recovery probes before draining queued payments.

@@ -1,0 +1,915 @@
+{
+  "_isolation_warning": "EVALUATION ONLY. Never load this file into SQLite operational tables or expose it to the AI investigation pipeline.",
+  "seed": 42,
+  "scenario_count": 30,
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "incident_category": "invalid_corporate_id",
+      "expected_root_cause": "Corporate ID omitted from onboarding sync feed leaving unregistered references.",
+      "affected_transaction_ids": [
+        "TX-000001",
+        "TX-000002",
+        "TX-000003",
+        "TX-000004",
+        "TX-000005",
+        "TX-000006",
+        "TX-000007",
+        "TX-000008",
+        "TX-000009",
+        "TX-000010"
+      ],
+      "relevant_log_refs": [
+        "LOG-00001",
+        "LOG-00002",
+        "LOG-00003",
+        "LOG-00004",
+        "LOG-00005"
+      ],
+      "relevant_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ],
+      "primary_corporate_id": "CORP102",
+      "primary_service": "entity-validation-service"
+    },
+    {
+      "scenario_id": "SCN-002",
+      "incident_category": "legal_entity_mismatch",
+      "expected_root_cause": "Corporate entity mapped to outdated subsidiary legal entity code following merger.",
+      "affected_transaction_ids": [
+        "TX-000011",
+        "TX-000012",
+        "TX-000013",
+        "TX-000014",
+        "TX-000015",
+        "TX-000016",
+        "TX-000017",
+        "TX-000018",
+        "TX-000019",
+        "TX-000020"
+      ],
+      "relevant_log_refs": [
+        "LOG-00006",
+        "LOG-00007",
+        "LOG-00008",
+        "LOG-00009",
+        "LOG-00010"
+      ],
+      "relevant_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ],
+      "primary_corporate_id": "CORP102",
+      "primary_service": "entity-routing-service"
+    },
+    {
+      "scenario_id": "SCN-003",
+      "incident_category": "duplicate_transactions",
+      "expected_root_cause": "Client retry policy re-submitted identical tx_id without checking idempotency status.",
+      "affected_transaction_ids": [
+        "TX-000021",
+        "TX-000023",
+        "TX-000025",
+        "TX-000027",
+        "TX-000029"
+      ],
+      "relevant_log_refs": [
+        "LOG-00011",
+        "LOG-00012",
+        "LOG-00013",
+        "LOG-00014",
+        "LOG-00015",
+        "LOG-00016",
+        "LOG-00017"
+      ],
+      "relevant_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ],
+      "primary_corporate_id": "CORP108",
+      "primary_service": "idempotency-service"
+    },
+    {
+      "scenario_id": "SCN-004",
+      "incident_category": "missing_transaction_details",
+      "expected_root_cause": "Upstream CSV export dropped correlation_id and account_id columns on schema v2 rollout.",
+      "affected_transaction_ids": [
+        "TX-000031",
+        "TX-000032",
+        "TX-000033",
+        "TX-000034",
+        "TX-000035",
+        "TX-000036",
+        "TX-000037",
+        "TX-000038",
+        "TX-000039",
+        "TX-000040"
+      ],
+      "relevant_log_refs": [
+        "LOG-00018",
+        "LOG-00019",
+        "LOG-00020",
+        "LOG-00021",
+        "LOG-00022"
+      ],
+      "relevant_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ],
+      "primary_corporate_id": "CORP111",
+      "primary_service": "schema-ingest-service"
+    },
+    {
+      "scenario_id": "SCN-005",
+      "incident_category": "database_timeout",
+      "expected_root_cause": "Connection pool exhaustion caused by long-running reconciliation lock on ledger table.",
+      "affected_transaction_ids": [
+        "TX-000041",
+        "TX-000042",
+        "TX-000043",
+        "TX-000044",
+        "TX-000045",
+        "TX-000046",
+        "TX-000047",
+        "TX-000048",
+        "TX-000049",
+        "TX-000050"
+      ],
+      "relevant_log_refs": [
+        "LOG-00023",
+        "LOG-00024",
+        "LOG-00025",
+        "LOG-00026"
+      ],
+      "relevant_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ],
+      "primary_corporate_id": "CORP114",
+      "primary_service": "ledger-db-gateway"
+    },
+    {
+      "scenario_id": "SCN-006",
+      "incident_category": "api_failure",
+      "expected_root_cause": "Partner clearing API returned HTTP 503 during unannounced maintenance window.",
+      "affected_transaction_ids": [
+        "TX-000051",
+        "TX-000052",
+        "TX-000053",
+        "TX-000054",
+        "TX-000055",
+        "TX-000056",
+        "TX-000057",
+        "TX-000058",
+        "TX-000059",
+        "TX-000060"
+      ],
+      "relevant_log_refs": [
+        "LOG-00027",
+        "LOG-00028",
+        "LOG-00029",
+        "LOG-00030"
+      ],
+      "relevant_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ],
+      "primary_corporate_id": "CORP103",
+      "primary_service": "payments-api-gateway"
+    },
+    {
+      "scenario_id": "SCN-007",
+      "incident_category": "invalid_account_reference",
+      "expected_root_cause": "Transactions referenced closed corporate settlement account after treasury rotation.",
+      "affected_transaction_ids": [
+        "TX-000061",
+        "TX-000062",
+        "TX-000063",
+        "TX-000064",
+        "TX-000065",
+        "TX-000066",
+        "TX-000067",
+        "TX-000068",
+        "TX-000069",
+        "TX-000070"
+      ],
+      "relevant_log_refs": [
+        "LOG-00031",
+        "LOG-00032",
+        "LOG-00033",
+        "LOG-00034",
+        "LOG-00035",
+        "LOG-00036",
+        "LOG-00037"
+      ],
+      "relevant_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ],
+      "primary_corporate_id": "CORP106",
+      "primary_service": "account-registry-service"
+    },
+    {
+      "scenario_id": "SCN-008",
+      "incident_category": "amount_mismatch",
+      "expected_root_cause": "Currency rounding discrepancy between FX engine and ledger expected amount.",
+      "affected_transaction_ids": [
+        "TX-000071",
+        "TX-000072",
+        "TX-000073",
+        "TX-000074",
+        "TX-000075",
+        "TX-000076",
+        "TX-000077",
+        "TX-000078",
+        "TX-000079",
+        "TX-000080"
+      ],
+      "relevant_log_refs": [
+        "LOG-00038",
+        "LOG-00039",
+        "LOG-00040",
+        "LOG-00041",
+        "LOG-00042",
+        "LOG-00043"
+      ],
+      "relevant_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ],
+      "primary_corporate_id": "CORP109",
+      "primary_service": "reconciliation-service"
+    },
+    {
+      "scenario_id": "SCN-009",
+      "incident_category": "authentication_failure",
+      "expected_root_cause": "Rotated client API secret was not propagated to batch settlement worker.",
+      "affected_transaction_ids": [
+        "TX-000081",
+        "TX-000082",
+        "TX-000083",
+        "TX-000084",
+        "TX-000085",
+        "TX-000086",
+        "TX-000087",
+        "TX-000088",
+        "TX-000089",
+        "TX-000090"
+      ],
+      "relevant_log_refs": [
+        "LOG-00044",
+        "LOG-00045",
+        "LOG-00046",
+        "LOG-00047",
+        "LOG-00048",
+        "LOG-00049",
+        "LOG-00050"
+      ],
+      "relevant_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ],
+      "primary_corporate_id": "CORP112",
+      "primary_service": "auth-token-service"
+    },
+    {
+      "scenario_id": "SCN-010",
+      "incident_category": "downstream_service_failure",
+      "expected_root_cause": "Clearing-house adapter circuit breaker opened after consecutive downstream failures.",
+      "affected_transaction_ids": [
+        "TX-000091",
+        "TX-000092",
+        "TX-000093",
+        "TX-000094",
+        "TX-000095",
+        "TX-000096",
+        "TX-000097",
+        "TX-000098",
+        "TX-000099",
+        "TX-000100"
+      ],
+      "relevant_log_refs": [
+        "LOG-00051",
+        "LOG-00052",
+        "LOG-00053",
+        "LOG-00054",
+        "LOG-00055"
+      ],
+      "relevant_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ],
+      "primary_corporate_id": "CORP101",
+      "primary_service": "clearing-house-adapter"
+    },
+    {
+      "scenario_id": "SCN-011",
+      "incident_category": "invalid_corporate_id",
+      "expected_root_cause": "Decommissioned corporate ID still active in upstream ERP payment batch job.",
+      "affected_transaction_ids": [
+        "TX-000101",
+        "TX-000102",
+        "TX-000103",
+        "TX-000104",
+        "TX-000105",
+        "TX-000106",
+        "TX-000107",
+        "TX-000108",
+        "TX-000109",
+        "TX-000110"
+      ],
+      "relevant_log_refs": [
+        "LOG-00056",
+        "LOG-00057",
+        "LOG-00058",
+        "LOG-00059",
+        "LOG-00060",
+        "LOG-00061"
+      ],
+      "relevant_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ],
+      "primary_corporate_id": "CORP104",
+      "primary_service": "entity-validation-service"
+    },
+    {
+      "scenario_id": "SCN-012",
+      "incident_category": "legal_entity_mismatch",
+      "expected_root_cause": "Payment gateway routing rule sent APAC entity traffic under EU legal entity header.",
+      "affected_transaction_ids": [
+        "TX-000111",
+        "TX-000112",
+        "TX-000113",
+        "TX-000114",
+        "TX-000115",
+        "TX-000116",
+        "TX-000117",
+        "TX-000118",
+        "TX-000119",
+        "TX-000120"
+      ],
+      "relevant_log_refs": [
+        "LOG-00062",
+        "LOG-00063",
+        "LOG-00064",
+        "LOG-00065",
+        "LOG-00066"
+      ],
+      "relevant_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ],
+      "primary_corporate_id": "CORP107",
+      "primary_service": "entity-routing-service"
+    },
+    {
+      "scenario_id": "SCN-013",
+      "incident_category": "duplicate_transactions",
+      "expected_root_cause": "Message queue redelivery triggered duplicate batch dispatch after consumer ack timeout.",
+      "affected_transaction_ids": [
+        "TX-000121",
+        "TX-000123",
+        "TX-000125",
+        "TX-000127",
+        "TX-000129"
+      ],
+      "relevant_log_refs": [
+        "LOG-00067",
+        "LOG-00068",
+        "LOG-00069",
+        "LOG-00070",
+        "LOG-00071",
+        "LOG-00072",
+        "LOG-00073"
+      ],
+      "relevant_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ],
+      "primary_corporate_id": "CORP110",
+      "primary_service": "idempotency-service"
+    },
+    {
+      "scenario_id": "SCN-014",
+      "incident_category": "missing_transaction_details",
+      "expected_root_cause": "Partial payload truncation in webhook transformer removed currency and timestamp fields.",
+      "affected_transaction_ids": [
+        "TX-000131",
+        "TX-000132",
+        "TX-000133",
+        "TX-000134",
+        "TX-000135",
+        "TX-000136",
+        "TX-000137",
+        "TX-000138",
+        "TX-000139",
+        "TX-000140"
+      ],
+      "relevant_log_refs": [
+        "LOG-00074",
+        "LOG-00075",
+        "LOG-00076",
+        "LOG-00077"
+      ],
+      "relevant_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ],
+      "primary_corporate_id": "CORP113",
+      "primary_service": "schema-ingest-service"
+    },
+    {
+      "scenario_id": "SCN-015",
+      "incident_category": "database_timeout",
+      "expected_root_cause": "Missing composite index on settlement timestamp triggered full table scan timeouts.",
+      "affected_transaction_ids": [
+        "TX-000141",
+        "TX-000142",
+        "TX-000143",
+        "TX-000144",
+        "TX-000145",
+        "TX-000146",
+        "TX-000147",
+        "TX-000148",
+        "TX-000149",
+        "TX-000150"
+      ],
+      "relevant_log_refs": [
+        "LOG-00078",
+        "LOG-00079",
+        "LOG-00080",
+        "LOG-00081",
+        "LOG-00082",
+        "LOG-00083",
+        "LOG-00084"
+      ],
+      "relevant_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ],
+      "primary_corporate_id": "CORP102",
+      "primary_service": "ledger-db-gateway"
+    },
+    {
+      "scenario_id": "SCN-016",
+      "incident_category": "api_failure",
+      "expected_root_cause": "Rate-limit throttling (HTTP 429) on external FX quote endpoint dropped batch payments.",
+      "affected_transaction_ids": [
+        "TX-000151",
+        "TX-000152",
+        "TX-000153",
+        "TX-000154",
+        "TX-000155",
+        "TX-000156",
+        "TX-000157",
+        "TX-000158",
+        "TX-000159",
+        "TX-000160"
+      ],
+      "relevant_log_refs": [
+        "LOG-00085",
+        "LOG-00086",
+        "LOG-00087",
+        "LOG-00088",
+        "LOG-00089",
+        "LOG-00090",
+        "LOG-00091"
+      ],
+      "relevant_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ],
+      "primary_corporate_id": "CORP105",
+      "primary_service": "payments-api-gateway"
+    },
+    {
+      "scenario_id": "SCN-017",
+      "incident_category": "invalid_account_reference",
+      "expected_root_cause": "Cross-corporate account misconfiguration routed payment to another entity's account.",
+      "affected_transaction_ids": [
+        "TX-000161",
+        "TX-000162",
+        "TX-000163",
+        "TX-000164",
+        "TX-000165",
+        "TX-000166",
+        "TX-000167",
+        "TX-000168",
+        "TX-000169",
+        "TX-000170"
+      ],
+      "relevant_log_refs": [
+        "LOG-00092",
+        "LOG-00093",
+        "LOG-00094",
+        "LOG-00095"
+      ],
+      "relevant_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ],
+      "primary_corporate_id": "CORP108",
+      "primary_service": "account-registry-service"
+    },
+    {
+      "scenario_id": "SCN-018",
+      "incident_category": "amount_mismatch",
+      "expected_root_cause": "Invoice batch applied duplicate fee deduction producing mismatch vs expected total.",
+      "affected_transaction_ids": [
+        "TX-000171",
+        "TX-000172",
+        "TX-000173",
+        "TX-000174",
+        "TX-000175",
+        "TX-000176",
+        "TX-000177",
+        "TX-000178",
+        "TX-000179",
+        "TX-000180"
+      ],
+      "relevant_log_refs": [
+        "LOG-00096",
+        "LOG-00097",
+        "LOG-00098",
+        "LOG-00099",
+        "LOG-00100",
+        "LOG-00101",
+        "LOG-00102"
+      ],
+      "relevant_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ],
+      "primary_corporate_id": "CORP111",
+      "primary_service": "reconciliation-service"
+    },
+    {
+      "scenario_id": "SCN-019",
+      "incident_category": "authentication_failure",
+      "expected_root_cause": "OAuth token refresh race condition produced expired bearer tokens under burst load.",
+      "affected_transaction_ids": [
+        "TX-000181",
+        "TX-000182",
+        "TX-000183",
+        "TX-000184",
+        "TX-000185",
+        "TX-000186",
+        "TX-000187",
+        "TX-000188",
+        "TX-000189",
+        "TX-000190"
+      ],
+      "relevant_log_refs": [
+        "LOG-00103",
+        "LOG-00104",
+        "LOG-00105",
+        "LOG-00106",
+        "LOG-00107"
+      ],
+      "relevant_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ],
+      "primary_corporate_id": "CORP114",
+      "primary_service": "auth-token-service"
+    },
+    {
+      "scenario_id": "SCN-020",
+      "incident_category": "downstream_service_failure",
+      "expected_root_cause": "ISO-20022 payload serializer rejected non-ASCII remittance descriptor.",
+      "affected_transaction_ids": [
+        "TX-000191",
+        "TX-000192",
+        "TX-000193",
+        "TX-000194",
+        "TX-000195",
+        "TX-000196",
+        "TX-000197",
+        "TX-000198",
+        "TX-000199",
+        "TX-000200"
+      ],
+      "relevant_log_refs": [
+        "LOG-00108",
+        "LOG-00109",
+        "LOG-00110",
+        "LOG-00111"
+      ],
+      "relevant_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ],
+      "primary_corporate_id": "CORP103",
+      "primary_service": "clearing-house-adapter"
+    },
+    {
+      "scenario_id": "SCN-021",
+      "incident_category": "invalid_corporate_id",
+      "expected_root_cause": "Typo/prefix drift in corporate ID mapping table after regional migration.",
+      "affected_transaction_ids": [
+        "TX-000201",
+        "TX-000202",
+        "TX-000203",
+        "TX-000204",
+        "TX-000205",
+        "TX-000206",
+        "TX-000207",
+        "TX-000208",
+        "TX-000209",
+        "TX-000210"
+      ],
+      "relevant_log_refs": [
+        "LOG-00112",
+        "LOG-00113",
+        "LOG-00114",
+        "LOG-00115",
+        "LOG-00116",
+        "LOG-00117"
+      ],
+      "relevant_doc_ids": [
+        "DOC-001",
+        "DOC-002"
+      ],
+      "primary_corporate_id": "CORP115",
+      "primary_service": "entity-validation-service"
+    },
+    {
+      "scenario_id": "SCN-022",
+      "incident_category": "legal_entity_mismatch",
+      "expected_root_cause": "Stale Redis-like local cache in client adapter retained prior legal entity code.",
+      "affected_transaction_ids": [
+        "TX-000211",
+        "TX-000212",
+        "TX-000213",
+        "TX-000214",
+        "TX-000215",
+        "TX-000216",
+        "TX-000217",
+        "TX-000218",
+        "TX-000219",
+        "TX-000220"
+      ],
+      "relevant_log_refs": [
+        "LOG-00118",
+        "LOG-00119",
+        "LOG-00120",
+        "LOG-00121",
+        "LOG-00122",
+        "LOG-00123"
+      ],
+      "relevant_doc_ids": [
+        "DOC-003",
+        "DOC-004"
+      ],
+      "primary_corporate_id": "CORP109",
+      "primary_service": "entity-routing-service"
+    },
+    {
+      "scenario_id": "SCN-023",
+      "incident_category": "duplicate_transactions",
+      "expected_root_cause": "Upstream scheduler overlap executed the same nightly settlement file twice.",
+      "affected_transaction_ids": [
+        "TX-000221",
+        "TX-000223",
+        "TX-000225",
+        "TX-000227",
+        "TX-000229"
+      ],
+      "relevant_log_refs": [
+        "LOG-00124",
+        "LOG-00125",
+        "LOG-00126",
+        "LOG-00127",
+        "LOG-00128",
+        "LOG-00129"
+      ],
+      "relevant_doc_ids": [
+        "DOC-005",
+        "DOC-006"
+      ],
+      "primary_corporate_id": "CORP112",
+      "primary_service": "idempotency-service"
+    },
+    {
+      "scenario_id": "SCN-024",
+      "incident_category": "missing_transaction_details",
+      "expected_root_cause": "Legacy batch client omitted legal_entity_code during manual replay.",
+      "affected_transaction_ids": [
+        "TX-000231",
+        "TX-000232",
+        "TX-000233",
+        "TX-000234",
+        "TX-000235",
+        "TX-000236",
+        "TX-000237",
+        "TX-000238",
+        "TX-000239",
+        "TX-000240"
+      ],
+      "relevant_log_refs": [
+        "LOG-00130",
+        "LOG-00131",
+        "LOG-00132",
+        "LOG-00133",
+        "LOG-00134",
+        "LOG-00135"
+      ],
+      "relevant_doc_ids": [
+        "DOC-007",
+        "DOC-008"
+      ],
+      "primary_corporate_id": "CORP101",
+      "primary_service": "schema-ingest-service"
+    },
+    {
+      "scenario_id": "SCN-025",
+      "incident_category": "database_timeout",
+      "expected_root_cause": "Primary DB failover spike stalled write transactions past the 5s client timeout.",
+      "affected_transaction_ids": [
+        "TX-000241",
+        "TX-000242",
+        "TX-000243",
+        "TX-000244",
+        "TX-000245",
+        "TX-000246",
+        "TX-000247",
+        "TX-000248",
+        "TX-000249",
+        "TX-000250"
+      ],
+      "relevant_log_refs": [
+        "LOG-00136",
+        "LOG-00137",
+        "LOG-00138",
+        "LOG-00139",
+        "LOG-00140"
+      ],
+      "relevant_doc_ids": [
+        "DOC-009",
+        "DOC-010"
+      ],
+      "primary_corporate_id": "CORP104",
+      "primary_service": "ledger-db-gateway"
+    },
+    {
+      "scenario_id": "SCN-026",
+      "incident_category": "api_failure",
+      "expected_root_cause": "Malformed TLS renegotiation caused intermittent gateway 502 resets.",
+      "affected_transaction_ids": [
+        "TX-000251",
+        "TX-000252",
+        "TX-000253",
+        "TX-000254",
+        "TX-000255",
+        "TX-000256",
+        "TX-000257",
+        "TX-000258",
+        "TX-000259",
+        "TX-000260"
+      ],
+      "relevant_log_refs": [
+        "LOG-00141",
+        "LOG-00142",
+        "LOG-00143",
+        "LOG-00144",
+        "LOG-00145"
+      ],
+      "relevant_doc_ids": [
+        "DOC-011",
+        "DOC-012"
+      ],
+      "primary_corporate_id": "CORP107",
+      "primary_service": "payments-api-gateway"
+    },
+    {
+      "scenario_id": "SCN-027",
+      "incident_category": "invalid_account_reference",
+      "expected_root_cause": "Unregistered virtual account identifier passed before account provisioning completed.",
+      "affected_transaction_ids": [
+        "TX-000261",
+        "TX-000262",
+        "TX-000263",
+        "TX-000264",
+        "TX-000265",
+        "TX-000266",
+        "TX-000267",
+        "TX-000268",
+        "TX-000269",
+        "TX-000270"
+      ],
+      "relevant_log_refs": [
+        "LOG-00146",
+        "LOG-00147",
+        "LOG-00148",
+        "LOG-00149",
+        "LOG-00150",
+        "LOG-00151",
+        "LOG-00152"
+      ],
+      "relevant_doc_ids": [
+        "DOC-013",
+        "DOC-014"
+      ],
+      "primary_corporate_id": "CORP110",
+      "primary_service": "account-registry-service"
+    },
+    {
+      "scenario_id": "SCN-028",
+      "incident_category": "amount_mismatch",
+      "expected_root_cause": "Transaction currency code conflicted with target settlement account currency.",
+      "affected_transaction_ids": [
+        "TX-000271",
+        "TX-000272",
+        "TX-000273",
+        "TX-000274",
+        "TX-000275",
+        "TX-000276",
+        "TX-000277",
+        "TX-000278",
+        "TX-000279",
+        "TX-000280"
+      ],
+      "relevant_log_refs": [
+        "LOG-00153",
+        "LOG-00154",
+        "LOG-00155",
+        "LOG-00156",
+        "LOG-00157",
+        "LOG-00158",
+        "LOG-00159"
+      ],
+      "relevant_doc_ids": [
+        "DOC-015",
+        "DOC-016"
+      ],
+      "primary_corporate_id": "CORP113",
+      "primary_service": "reconciliation-service"
+    },
+    {
+      "scenario_id": "SCN-029",
+      "incident_category": "authentication_failure",
+      "expected_root_cause": "Clock skew on worker node caused JWT nbf/iat validation rejection.",
+      "affected_transaction_ids": [
+        "TX-000281",
+        "TX-000282",
+        "TX-000283",
+        "TX-000284",
+        "TX-000285",
+        "TX-000286",
+        "TX-000287",
+        "TX-000288",
+        "TX-000289",
+        "TX-000290"
+      ],
+      "relevant_log_refs": [
+        "LOG-00160",
+        "LOG-00161",
+        "LOG-00162",
+        "LOG-00163",
+        "LOG-00164",
+        "LOG-00165",
+        "LOG-00166"
+      ],
+      "relevant_doc_ids": [
+        "DOC-017",
+        "DOC-018"
+      ],
+      "primary_corporate_id": "CORP102",
+      "primary_service": "auth-token-service"
+    },
+    {
+      "scenario_id": "SCN-030",
+      "incident_category": "downstream_service_failure",
+      "expected_root_cause": "Settlement cutoff window violation caused downstream batch rejection.",
+      "affected_transaction_ids": [
+        "TX-000291",
+        "TX-000292",
+        "TX-000293",
+        "TX-000294",
+        "TX-000295",
+        "TX-000296",
+        "TX-000297",
+        "TX-000298",
+        "TX-000299",
+        "TX-000300"
+      ],
+      "relevant_log_refs": [
+        "LOG-00167",
+        "LOG-00168",
+        "LOG-00169",
+        "LOG-00170",
+        "LOG-00171",
+        "LOG-00172",
+        "LOG-00173"
+      ],
+      "relevant_doc_ids": [
+        "DOC-019",
+        "DOC-020"
+      ],
+      "primary_corporate_id": "CORP105",
+      "primary_service": "clearing-house-adapter"
+    }
+  ]
+}

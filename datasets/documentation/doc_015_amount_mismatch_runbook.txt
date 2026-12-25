@@ -1,0 +1,13 @@
+Runbook: Amount Discrepancies & Currency Conflicts
+Service: reconciliation-service
+Error Code: ERR_AMOUNT_MISMATCH
+
+Scope: reconciliation-service discrepancies returning ERR_AMOUNT_MISMATCH.
+
+Common Root Causes:
+1. FX rounding delta between quote engine and expected ledger settlement total (> 0.01 tolerance).
+2. Invoice batch applied duplicate fee deduction lowering amount below expected_amount.
+3. Transaction currency conflicted with registered settlement account currency.
+
+Remediation:
+Audit FX quote snapshot and fee calculation pipeline, enforce currency-match pre-checks against accounts master data, and reconcile discrepancies via approved adjustment entries only.

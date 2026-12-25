@@ -1,0 +1,9 @@
+Spec: Transaction Ingestion CSV Contract v2
+Service: schema-ingest-service
+Error Code: ERR_MISSING_REQUIRED_FIELD
+
+The CSV ingestion contract distinguishes syntactic corruption from business completeness.
+
+Unparseable numeric amounts or invalid JSON payloads are rejected at ingestion time into error_samples. Rows with valid syntax but blank required fields are persisted so MISSING_TRANSACTION_INFO rules flag them deterministically for incident investigation.
+
+Best Practice: Run automated schema checks in CI before promoting producer changes.

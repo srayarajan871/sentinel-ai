@@ -1,0 +1,16 @@
+Runbook: Missing Required Transaction Fields
+Service: schema-ingest-service
+Error Code: ERR_MISSING_REQUIRED_FIELD
+
+Scope: schema-ingest-service incomplete records triggering ERR_MISSING_REQUIRED_FIELD.
+
+Required Business Fields:
+corporate_id, legal_entity_code, account_id, amount, currency, correlation_id, and tx_timestamp.
+
+Common Root Causes:
+1. Upstream CSV export schema v2 dropped correlation_id or account_id columns.
+2. Webhook payload transformer truncated currency or timestamp on oversized metadata.
+3. Manual batch replay omitted legal_entity_code.
+
+Remediation:
+Quarantine affected records, patch the upstream serializer mapping, and verify schema contract tests pass before re-ingesting corrected rows.

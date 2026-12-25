@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "total_documents": 20,
+  "txt_count": 16,
+  "pdf_count": 4,
+  "documents": [
+    {
+      "doc_id": "DOC-001",
+      "title": "Runbook: Invalid Corporate ID & Onboarding Sync Failures",
+      "service": "entity-validation-service",
+      "doc_type": "txt",
+      "category": "invalid_corporate_id",
+      "error_code": "ERR_CORP_NOT_FOUND",
+      "filename": "doc_001_invalid_corporate_id_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-002",
+      "title": "SOP: Corporate Entity Lifecycle & Decommissioning Controls",
+      "service": "entity-validation-service",
+      "doc_type": "txt",
+      "category": "invalid_corporate_id",
+      "error_code": "ERR_CORP_NOT_FOUND",
+      "filename": "doc_002_corporate_registry_decommissioning.txt"
+    },
+    {
+      "doc_id": "DOC-003",
+      "title": "Runbook: Legal Entity Mismatch & Routing Rejections",
+      "service": "entity-routing-service",
+      "doc_type": "pdf",
+      "category": "legal_entity_mismatch",
+      "error_code": "ERR_LEGAL_ENTITY_MISMATCH",
+      "filename": "doc_003_legal_entity_mismatch_runbook.pdf"
+    },
+    {
+      "doc_id": "DOC-004",
+      "title": "Architecture Guide: Subsidiary Legal Entity Mapping",
+      "service": "entity-routing-service",
+      "doc_type": "txt",
+      "category": "legal_entity_mismatch",
+      "error_code": "ERR_LEGAL_ENTITY_MISMATCH",
+      "filename": "doc_004_merger_entity_mapping_guide.txt"
+    },
+    {
+      "doc_id": "DOC-005",
+      "title": "Runbook: Duplicate Transaction IDs & Idempotency Guard",
+      "service": "idempotency-service",
+      "doc_type": "txt",
+      "category": "duplicate_transactions",
+      "error_code": "ERR_DUPLICATE_TX_ID",
+      "filename": "doc_005_duplicate_tx_idempotency_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-006",
+      "title": "Policy: Batch Ingestion Deduplication & Replay Safety",
+      "service": "idempotency-service",
+      "doc_type": "txt",
+      "category": "duplicate_transactions",
+      "error_code": "ERR_DUPLICATE_TX_ID",
+      "filename": "doc_006_batch_scheduler_dedup_policy.txt"
+    },
+    {
+      "doc_id": "DOC-007",
+      "title": "Runbook: Missing Required Transaction Fields",
+      "service": "schema-ingest-service",
+      "doc_type": "txt",
+      "category": "missing_transaction_details",
+      "error_code": "ERR_MISSING_REQUIRED_FIELD",
+      "filename": "doc_007_missing_fields_schema_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-008",
+      "title": "Spec: Transaction Ingestion CSV Contract v2",
+      "service": "schema-ingest-service",
+      "doc_type": "txt",
+      "category": "missing_transaction_details",
+      "error_code": "ERR_MISSING_REQUIRED_FIELD",
+      "filename": "doc_008_csv_contract_specification.txt"
+    },
+    {
+      "doc_id": "DOC-009",
+      "title": "Runbook: Ledger Database Timeouts & Pool Exhaustion",
+      "service": "ledger-db-gateway",
+      "doc_type": "pdf",
+      "category": "database_timeout",
+      "error_code": "ERR_DB_TIMEOUT",
+      "filename": "doc_009_database_timeout_runbook.pdf"
+    },
+    {
+      "doc_id": "DOC-010",
+      "title": "Guide: Ledger Query Tuning & Lock Contention Prevention",
+      "service": "ledger-db-gateway",
+      "doc_type": "txt",
+      "category": "database_timeout",
+      "error_code": "ERR_DB_TIMEOUT",
+      "filename": "doc_010_ledger_indexing_best_practices.txt"
+    },
+    {
+      "doc_id": "DOC-011",
+      "title": "Runbook: Payments API Gateway 503/502/429 Failures",
+      "service": "payments-api-gateway",
+      "doc_type": "txt",
+      "category": "api_failure",
+      "error_code": "ERR_UPSTREAM_503",
+      "filename": "doc_011_upstream_api_failures_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-012",
+      "title": "Reference: Partner Clearing API SLA & Circuit Breakers",
+      "service": "payments-api-gateway",
+      "doc_type": "txt",
+      "category": "api_failure",
+      "error_code": "ERR_UPSTREAM_503",
+      "filename": "doc_012_partner_api_rate_limits.txt"
+    },
+    {
+      "doc_id": "DOC-013",
+      "title": "Runbook: Invalid, Closed & Cross-Corporate Account References",
+      "service": "account-registry-service",
+      "doc_type": "pdf",
+      "category": "invalid_account_reference",
+      "error_code": "ERR_INVALID_ACCOUNT",
+      "filename": "doc_013_invalid_account_reference_runbook.pdf"
+    },
+    {
+      "doc_id": "DOC-014",
+      "title": "SOP: Treasury Account Rotation & Settlement Cutover",
+      "service": "account-registry-service",
+      "doc_type": "txt",
+      "category": "invalid_account_reference",
+      "error_code": "ERR_INVALID_ACCOUNT",
+      "filename": "doc_014_treasury_account_rotation_sop.txt"
+    },
+    {
+      "doc_id": "DOC-015",
+      "title": "Runbook: Amount Discrepancies & Currency Conflicts",
+      "service": "reconciliation-service",
+      "doc_type": "txt",
+      "category": "amount_mismatch",
+      "error_code": "ERR_AMOUNT_MISMATCH",
+      "filename": "doc_015_amount_mismatch_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-016",
+      "title": "Policy: Multi-Currency FX Rounding & Tolerance Limits",
+      "service": "reconciliation-service",
+      "doc_type": "txt",
+      "category": "amount_mismatch",
+      "error_code": "ERR_AMOUNT_MISMATCH",
+      "filename": "doc_016_fx_rounding_reconciliation_policy.txt"
+    },
+    {
+      "doc_id": "DOC-017",
+      "title": "Runbook: Authentication Failures & Expired Bearer Tokens",
+      "service": "auth-token-service",
+      "doc_type": "txt",
+      "category": "authentication_failure",
+      "error_code": "ERR_AUTH_TOKEN_EXPIRED",
+      "filename": "doc_017_auth_token_failures_runbook.txt"
+    },
+    {
+      "doc_id": "DOC-018",
+      "title": "Checklist: Zero-Downtime API Secret & JWT Rotation",
+      "service": "auth-token-service",
+      "doc_type": "txt",
+      "category": "authentication_failure",
+      "error_code": "ERR_AUTH_TOKEN_EXPIRED",
+      "filename": "doc_018_secret_rotation_checklist.txt"
+    },
+    {
+      "doc_id": "DOC-019",
+      "title": "Runbook: Downstream Clearing-House Rejections & ISO-20022",
+      "service": "clearing-house-adapter",
+      "doc_type": "pdf",
+      "category": "downstream_service_failure",
+      "error_code": "ERR_DOWNSTREAM_REJECT",
+      "filename": "doc_019_downstream_clearing_failures.pdf"
+    },
+    {
+      "doc_id": "DOC-020",
+      "title": "Reference: ISO-20022 Remittance & Cutoff Window Rules",
+      "service": "clearing-house-adapter",
+      "doc_type": "txt",
+      "category": "downstream_service_failure",
+      "error_code": "ERR_DOWNSTREAM_REJECT",
+      "filename": "doc_020_iso20022_payload_standards.txt"
+    }
+  ]
+}

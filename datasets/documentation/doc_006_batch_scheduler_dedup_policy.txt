@@ -1,0 +1,10 @@
+Policy: Batch Ingestion Deduplication & Replay Safety
+Service: idempotency-service
+Error Code: ERR_DUPLICATE_TX_ID
+
+Every transaction submitted to Sentinel AI must carry a globally unique tx_id.
+
+Both intra-batch and cross-batch duplicate submissions are intercepted and logged in transaction_findings with source='ingestion_dedup' so deterministic re-analysis preserves audit history.
+
+Safe Replay Procedure:
+Verify original settlement status first. Only generate new tx_id values for genuinely unexecuted payments after finance and engineering sign-off.

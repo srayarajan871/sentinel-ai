@@ -1,0 +1,11 @@
+Demo Field Note: CORP102 Routing Cache Hotfix & Verification
+
+Service: entity-routing-service
+Error Code: ERR_LEGAL_ENTITY_MISMATCH
+
+When demo batch transactions TX-900001 or TX-900002 report LE-EU-99 for CORP102, confirm that worker-02 reloaded the latest entity routing table mapping CORP102 to LE-US-02.
+
+Recommended Verification:
+1. Flush stale routing cache entries on worker-02.
+2. Execute a single canary transaction before approving batch replay.
+3. Require human sign-off before replaying affected payments.

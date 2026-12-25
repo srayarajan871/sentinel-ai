@@ -1,0 +1,6 @@
+tx_id,corporate_id,legal_entity_code,account_id,amount,expected_amount,currency,status,error_code,correlation_id,downstream_service,tx_timestamp,payload_json
+TX-950001,CORP104,LE-EU-01,ACC-1011,5400.00,5000.00,EUR,FAILED,ERR_AMOUNT_MISMATCH,CORR-DEC25-001,reconciliation-service,2026-12-25T10:10:00+00:00,"{""batch"":""DEC25"",""note"":""fee_drift""}"
+TX-950002,CORP104,LE-EU-01,ACC-1011,2200.00,2200.00,USD,FAILED,ERR_AMOUNT_MISMATCH,CORR-DEC25-002,reconciliation-service,2026-12-25T10:12:00+00:00,"{""batch"":""DEC25"",""note"":""currency_conflict""}"
+TX-950003,CORP105,LE-IN-01,ACC-1001,1850.00,1850.00,USD,FAILED,ERR_INVALID_ACCOUNT,CORR-DEC25-003,account-registry-service,2026-12-25T10:14:00+00:00,"{""batch"":""DEC25"",""note"":""cross_corp_account""}"
+TX-950004,CORP106,LE-SG-01,ACC-1016,910.00,910.00,USD,COMPLETED,,CORR-DEC25-004,payments-api-gateway,2026-12-25T10:16:00+00:00,"{""batch"":""DEC25"",""channel"":""API""}"
+TX-950005,CORP104,LE-EU-01,,3100.00,3100.00,,FAILED,ERR_MISSING_REQUIRED_FIELD,,schema-ingest-service,2026-12-25T10:18:00+00:00,"{""batch"":""DEC25""}"

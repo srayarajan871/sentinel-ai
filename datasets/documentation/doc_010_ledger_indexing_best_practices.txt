@@ -1,0 +1,9 @@
+Guide: Ledger Query Tuning & Lock Contention Prevention
+Service: ledger-db-gateway
+Error Code: ERR_DB_TIMEOUT
+
+Ledger write reliability depends on fast indexed lookups and bounded transaction durations.
+
+Maintain composite indexes on (corporate_id, status) and (correlation_id, log_timestamp). Avoid unpaginated SELECT queries during active settlement windows.
+
+When pool utilization crosses 75 percent warning threshold, throttle non-critical background jobs.

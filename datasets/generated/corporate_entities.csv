@@ -1,0 +1,16 @@
+corporate_id,legal_entity_code,legal_entity_name,country,status
+CORP101,LE-US-01,Northstar Payments Inc,US,ACTIVE
+CORP102,LE-US-02,Meridian Fintech Corp,US,ACTIVE
+CORP103,LE-GB-01,Thames Clearing Ltd,GB,ACTIVE
+CORP104,LE-EU-01,Alpen Capital GmbH,DE,ACTIVE
+CORP105,LE-IN-01,Deccan Treasury Pvt Ltd,IN,ACTIVE
+CORP106,LE-SG-01,Straits Commerce Pte,SG,ACTIVE
+CORP107,LE-US-03,Harborline Logistics LLC,US,ACTIVE
+CORP108,LE-GB-02,Camden Retail Holdings,GB,ACTIVE
+CORP109,LE-EU-02,Nordic Freight AB,SE,ACTIVE
+CORP110,LE-IN-02,Indus SaaS Systems,IN,ACTIVE
+CORP111,LE-US-04,Summit Health Billing,US,ACTIVE
+CORP112,LE-AU-01,Pacific Energy Pty,AU,ACTIVE
+CORP113,LE-CA-01,Maple Cloud Corp,CA,ACTIVE
+CORP114,LE-EU-03,Iberia Trade SA,ES,ACTIVE
+CORP115,LE-US-05,Legacy Holdings Corp,US,INACTIVE

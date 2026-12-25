@@ -1,0 +1,13 @@
+SOP: Corporate Entity Lifecycle & Decommissioning Controls
+Service: entity-validation-service
+Error Code: ERR_CORP_NOT_FOUND
+
+Purpose: Standard operating procedure for managing inactive and decommissioned corporate entities.
+
+When a corporate entity transitions from ACTIVE to INACTIVE, entity-validation-service immediately blocks new payment submissions with ERR_CORP_NOT_FOUND to prevent unauthorized settlement.
+
+Escalation Guidance:
+If active clients suddenly receive invalid corporate ID errors, audit the latest lifecycle status change timestamp and verify whether an unintended deactivation flag was replicated.
+
+Rollback:
+Restore corporate status only after compliance sign-off and dual-control approval.

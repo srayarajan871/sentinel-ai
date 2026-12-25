@@ -1,0 +1,6 @@
+tx_id,corporate_id,legal_entity_code,account_id,amount,expected_amount,currency,status,error_code,correlation_id,downstream_service,tx_timestamp,payload_json
+TX-900001,CORP102,LE-EU-99,ACC-1004,1250.00,1250.00,USD,FAILED,ERR_LEGAL_ENTITY_MISMATCH,CORR-DEMO-901,entity-routing-service,2026-12-19T10:15:00+00:00,"{""demo_upload"":true,""channel"":""API""}"
+TX-900002,CORP102,LE-EU-99,ACC-1004,840.50,840.50,USD,FAILED,ERR_LEGAL_ENTITY_MISMATCH,CORR-DEMO-902,entity-routing-service,2026-12-19T10:16:00+00:00,"{""demo_upload"":true,""channel"":""BATCH""}"
+TX-900001,CORP102,LE-EU-99,ACC-1004,1250.00,1250.00,USD,FAILED,ERR_LEGAL_ENTITY_MISMATCH,CORR-DEMO-901,entity-routing-service,2026-12-19T10:15:00+00:00,"{""duplicate_test"":true}"
+TX-BAD-900,CORP102,LE-US-02,ACC-1004,NOT_A_NUMBER,100.00,USD,COMPLETED,,CORR-DEMO-BAD,payments-api-gateway,2026-12-19T10:17:00+00:00,"{}"
+TX-900003,CORP103,LE-GB-01,ACC-1007,420.00,420.00,GBP,TIMEOUT,ERR_DB_TIMEOUT,CORR-DEMO-903,ledger-db-gateway,2026-12-19T10:18:00+00:00,"{""demo_upload"":true}"

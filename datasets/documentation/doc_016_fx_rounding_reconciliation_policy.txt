@@ -1,0 +1,7 @@
+Policy: Multi-Currency FX Rounding & Tolerance Limits
+Service: reconciliation-service
+Error Code: ERR_AMOUNT_MISMATCH
+
+All monetary comparisons enforce a strict tolerance of 0.01 units in the target settlement currency.
+
+Non-positive transaction amounts and cross-currency mismatches (e.g., GBP payload targeting a USD account) trigger AMOUNT_INCONSISTENCY findings automatically and halt settlement pending finance review.

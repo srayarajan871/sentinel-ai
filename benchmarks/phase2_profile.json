@@ -1,0 +1,75 @@
+{
+  "phase": "phase_2_log_analysis",
+  "fts5_available": true,
+  "dataset": {
+    "logs_jsonl_inserted": 600,
+    "logs_text_inserted": 400,
+    "total_logs": 1000,
+    "duplicates_skipped": 0,
+    "malformed_count": 0,
+    "sqlite_db_size_kb": 2320.0
+  },
+  "timings_ms": {
+    "log_ingestion_1000_ms": 138.31,
+    "stats_groups_and_correlation_ms": 17.94
+  },
+  "memory_mb": {
+    "baseline_rss_mb": 58.52,
+    "post_tx_rss_mb": 65.77,
+    "post_log_rss_mb": 67.27,
+    "peak_observed_rss_mb": 67.27
+  },
+  "log_stats": {
+    "total_logs": 1000,
+    "by_level": {
+      "CRITICAL": 6,
+      "DEBUG": 61,
+      "ERROR": 142,
+      "INFO": 618,
+      "WARNING": 173
+    },
+    "by_classification": {
+      "debug": 61,
+      "error": 148,
+      "info": 618,
+      "warning": 173
+    },
+    "by_service": {
+      "account-registry-service": 18,
+      "auth-token-service": 48,
+      "clearing-house-adapter": 167,
+      "entity-routing-service": 154,
+      "entity-validation-service": 17,
+      "health-monitor": 26,
+      "idempotency-service": 21,
+      "ledger-db-gateway": 150,
+      "payments-api-gateway": 176,
+      "reconciliation-service": 172,
+      "schema-ingest-service": 51
+    },
+    "by_error_code": {
+      "ERR_AMOUNT_MISMATCH": 20,
+      "ERR_AUTH_TOKEN_EXPIRED": 19,
+      "ERR_CORP_NOT_FOUND": 17,
+      "ERR_DB_TIMEOUT": 16,
+      "ERR_DOWNSTREAM_REJECT": 16,
+      "ERR_DUPLICATE_TX_ID": 20,
+      "ERR_INVALID_ACCOUNT": 18,
+      "ERR_LEGAL_ENTITY_MISMATCH": 16,
+      "ERR_MISSING_REQUIRED_FIELD": 15,
+      "ERR_TRANSIENT_LATENCY": 148,
+      "ERR_UPSTREAM_503": 16
+    },
+    "by_format": {
+      "json": 600,
+      "text": 400
+    }
+  },
+  "sample_correlation": {
+    "identifier": "TX-000001",
+    "total_logs_matched": 1,
+    "error_count": 0,
+    "warning_count": 1,
+    "top_groups_returned": 50
+  }
+}

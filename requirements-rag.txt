@@ -1,0 +1,6 @@
+# Lightweight Phase 3 RAG dependencies (NO PyTorch, NO sentence-transformers, NO FAISS)
+pypdf>=5.0,<7.0
+numpy>=1.26,<3.0
+onnxruntime>=1.19,<2.0
+tokenizers>=0.20,<1.0
+huggingface-hub>=0.25,<2.0

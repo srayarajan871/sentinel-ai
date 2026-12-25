@@ -1,0 +1,41 @@
+{
+  "phase": "phase_1_foundation",
+  "fts5_available": true,
+  "dataset": {
+    "corporate_entities": 15,
+    "accounts": 45,
+    "transaction_rows_received": 2000,
+    "unique_transactions_inserted": 1985,
+    "duplicates_skipped": 15,
+    "malformed_count": 0,
+    "sqlite_db_size_kb": 1292.0
+  },
+  "timings_ms": {
+    "total_csv_ingestion_ms": 1198.8,
+    "deterministic_analysis_ms": 162.34
+  },
+  "memory_mb": {
+    "baseline_rss_mb": 58.1,
+    "post_ingest_rss_mb": 63.39,
+    "post_analysis_rss_mb": 64.59,
+    "peak_observed_rss_mb": 64.59
+  },
+  "findings_summary": {
+    "transactions_with_findings": 273,
+    "total_findings": 478,
+    "by_rule_code": {
+      "AMOUNT_INCONSISTENCY": 40,
+      "DOWNSTREAM_PROCESSING_FAILURE": 273,
+      "DUPLICATE_TRANSACTION_ID": 15,
+      "INVALID_ACCOUNT_REFERENCE": 60,
+      "INVALID_CORPORATE_ID": 30,
+      "LEGAL_ENTITY_MISMATCH": 30,
+      "MISSING_TRANSACTION_INFO": 30
+    },
+    "by_severity": {
+      "CRITICAL": 70,
+      "HIGH": 378,
+      "MEDIUM": 30
+    }
+  }
+}
