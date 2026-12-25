@@ -66,7 +66,7 @@ export function InvestigationsListPage({ ollamaModel = null, onSelectInvestigati
       <div className="page-header">
         <div>
           <span className="micro">INVESTIGATION WORKSPACE // SEQUENTIAL 3-AGENT PIPELINE</span>
-          <h1 className="page-title">Command Terminal & Dossiers</h1>
+          <h1 className="page-title">Investigations</h1>
           <p className="page-desc">Dispatch Triage → Evidence (SQL + Logs + FTS5) → Root-Cause Synthesis sequentially.</p>
         </div>
       </div>
@@ -119,7 +119,7 @@ export function InvestigationsListPage({ ollamaModel = null, onSelectInvestigati
       <div className="panel hud">
         <div className="panel-head">
           <div>
-            <h3 className="panel-title">Investigation Dossiers ({total})</h3>
+            <h3 className="panel-title">Investigations ({total})</h3>
             <p className="panel-sub">Select any row to open full evidence matrix and approval console</p>
           </div>
           <div className="chip-row">
@@ -141,15 +141,15 @@ export function InvestigationsListPage({ ollamaModel = null, onSelectInvestigati
         </div>
 
         {loading ? (
-          <div className="empty-state">LOADING DOSSIERS…</div>
+          <div className="empty-state">LOADING INVESTIGATIONS…</div>
         ) : items.length === 0 ? (
-          <div className="empty-state">NO DOSSIERS FOUND</div>
+          <div className="empty-state">NO INVESTIGATIONS FOUND</div>
         ) : (
           <div className="table-wrap">
             <table className="table">
               <thead>
                 <tr>
-                  <th>Dossier ID</th>
+                  <th>Investigation ID</th>
                   <th>Incident</th>
                   <th>Category</th>
                   <th>Synthesis</th>

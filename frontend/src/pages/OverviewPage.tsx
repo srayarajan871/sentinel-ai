@@ -215,7 +215,7 @@ export function OverviewPage({
 
           <div className="panel hud">
             <div className="panel-head" style={{ marginBottom: 10 }}>
-              <h3 className="panel-title">Severity Spectrum</h3>
+              <h3 className="panel-title">Severity Breakdown</h3>
               <span className="micro">{totalInc} TOTAL</span>
             </div>
             <div className="stacked-bar" style={{ marginBottom: 12 }}>
@@ -269,7 +269,7 @@ export function OverviewPage({
           />
           <div className="core-center-caption">
             <h1 className="core-status-headline">
-              {sevCounts.CRITICAL > 0 ? 'Elevated Threat Posture' : 'Sentinel Nominal'}
+              {sevCounts.CRITICAL > 0 ? 'Critical Incidents Active' : 'System Nominal'}
             </h1>
             <p className="core-status-sub">
               {sevCounts.CRITICAL} CRITICAL · {data.logStats.total_logs.toLocaleString()} LOG EVENTS ·{' '}
@@ -295,7 +295,7 @@ export function OverviewPage({
             title="Click to inspect live telemetry logs"
           >
             <div className="metric-k">
-              <span>Telemetry Stream</span>
+              <span>Application Logs</span>
               <AlertTriangle size={13} color="#f59e0b" />
             </div>
             <div className="metric-v">{data.logStats.total_logs.toLocaleString()}</div>
@@ -306,7 +306,7 @@ export function OverviewPage({
 
           <div className="metric-block edge-violet">
             <div className="metric-k">
-              <span>Knowledge Archive</span>
+              <span>Runbooks</span>
               <Database size={13} color="#a78bfa" />
             </div>
             <div className="metric-v">{data.docsTotal}</div>
@@ -319,12 +319,12 @@ export function OverviewPage({
 
           <div className="panel hud">
             <div className="panel-head" style={{ marginBottom: 10 }}>
-              <h3 className="panel-title">System Integrity</h3>
+              <h3 className="panel-title">System Status</h3>
               <span className={`pulse-dot anim ${health?.database_connected ? 'online' : 'rose'}`} />
             </div>
             <div className="stack-sm" style={{ gap: 7 }}>
               <div className="row-between">
-                <span className="micro">SQLite WAL</span>
+                <span className="micro">Database</span>
                 <Badge
                   label={health?.database_connected ? 'ONLINE' : 'OFFLINE'}
                   variant={health?.database_connected ? 'ok' : 'critical'}
@@ -465,7 +465,7 @@ export function OverviewPage({
           <div className="panel-head">
             <div>
               <h3 className="panel-title">Recent Investigations</h3>
-              <p className="panel-sub">Select any dossier to inspect evidence, citations, and approval status</p>
+              <p className="panel-sub">Select an investigation to view evidence and approval status</p>
             </div>
             <button className="btn btn-sm" onClick={() => onOpenIncidents({})}>
               Queue <ArrowUpRight size={12} />
@@ -478,11 +478,11 @@ export function OverviewPage({
               <table className="table">
                 <thead>
                   <tr>
-                    <th>Dossier</th>
+                    <th>ID</th>
                     <th>Category</th>
                     <th>Mode</th>
                     <th>Confidence</th>
-                    <th>Gate</th>
+                    <th>Status</th>
                     <th>Time</th>
                   </tr>
                 </thead>
@@ -512,8 +512,8 @@ export function OverviewPage({
         <div className="panel">
           <div className="panel-head">
             <div>
-              <h3 className="panel-title">Top Incident Vectors</h3>
-              <p className="panel-sub">Click any category to open filtered incidents</p>
+              <h3 className="panel-title">Top Categories</h3>
+              <p className="panel-sub">Click a category to filter incidents</p>
             </div>
           </div>
           <div className="bar-list">

@@ -174,7 +174,7 @@ export function IncidentsPage({
     <div className="stack-md">
       <div className="page-header">
         <div>
-          <span className="micro">THREAT MATRIX // INCIDENT EXPLORER</span>
+          <span className="micro">INCIDENT EXPLORER</span>
           <h1 className="page-title">Active Incident Queue</h1>
           <p className="page-desc">Deterministic grouping across corporate IDs, rule findings, and service error codes.</p>
         </div>
@@ -335,7 +335,7 @@ export function IncidentsPage({
                     <th>Corp</th>
                     <th>Severity</th>
                     <th>Status</th>
-                    <th style={{ textAlign: 'right' }}>Dispatch</th>
+                    <th style={{ textAlign: 'right' }}>Action</th>
                   </tr>
                 </thead>
                 <tbody>

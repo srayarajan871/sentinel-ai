@@ -75,7 +75,7 @@ export function InvestigationDetailPage({ investigationId, onBack }: Investigati
     try {
       setDetail(await api.getInvestigation(investigationId));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load dossier.');
+      setError(err instanceof Error ? err.message : 'Failed to load investigation.');
     } finally {
       setLoading(false);
     }
@@ -110,7 +110,7 @@ export function InvestigationDetailPage({ investigationId, onBack }: Investigati
   };
 
   if (loading && !detail) {
-    return <div className="panel hud empty-state">DECRYPTING INVESTIGATION DOSSIER…</div>;
+    return <div className="panel hud empty-state">LOADING INVESTIGATION…</div>;
   }
   if (error && !detail) {
     return (
@@ -132,7 +132,7 @@ export function InvestigationDetailPage({ investigationId, onBack }: Investigati
           <ArrowLeft size={13} /> Return to Queue
         </button>
         <button className="btn btn-sm" onClick={() => window.print()}>
-          <Printer size={13} /> Export / Print Dossier
+          <Printer size={13} /> Export / Print Report
         </button>
       </div>
 

@@ -169,15 +169,9 @@ export function App() {
 
       <footer className="cmd-footer">
         <div className="row-gap">
-          <span>SYS // SENTINEL-AI v0.6</span>
-          <span>·</span>
-          <span>SQLITE-WAL + FTS5</span>
-          <span>·</span>
-          <span>{health?.low_memory_mode ? 'LOW_MEMORY_MODE=TRUE (8GB TARGET)' : 'STANDARD_MEMORY'}</span>
+          <span>Sentinel AI</span>
         </div>
         <div className="row-gap">
-          <span>APPROVAL_GATE: MANUAL_ONLY</span>
-          <span>·</span>
           <span style={{ color: 'var(--cyan)' }}>
             {page.replace('_', ' ').toUpperCase()}
           </span>
